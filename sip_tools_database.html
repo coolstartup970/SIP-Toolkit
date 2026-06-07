@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50+ Free Tools Every SIP Investor Should Know — Zero To Lakh</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060606; --bg2: #0c0c0c; --bg3: #111;
+  --border: #1e1e1e; --y: #FFD700; --ydim: rgba(255,215,0,.1);
+  --yb: rgba(255,215,0,.2); --w: #F0F0F0; --g: #666; --lg: #444;
+  --green: #00E676; --red: #FF4444; --blue: #4FC3F7;
+  --orange: #FF9100; --purple: #CE93D8;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--w); font-family:'DM Sans',sans-serif; font-size:14px; line-height:1.6; }
+body::before {
+  content:''; position:fixed; inset:0;
+  background-image: linear-gradient(rgba(255,215,0,.018) 1px,transparent 1px), linear-gradient(90deg,rgba(255,215,0,.018) 1px,transparent 1px);
+  background-size:48px 48px; pointer-events:none; z-index:0;
+}
+
+/* NAV */
+.nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(6,6,6,.96); border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px); padding:14px 32px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.nav-brand { display:flex; align-items:center; gap:12px; }
+.nav-logo { width:40px; height:40px; background:var(--y); border-radius:8px; display:flex; align-items:center; justify-content:center; font-family:'Bebas Neue'; font-size:15px; color:#000; }
+.nav-title { font-family:'Bebas Neue'; font-size:20px; color:var(--y); letter-spacing:2px; }
+.nav-sub { font-size:11px; color:var(--g); letter-spacing:1px; }
+.nav-count { background:var(--ydim); border:1px solid var(--yb); border-radius:20px; padding:6px 16px; font-size:12px; font-weight:600; color:var(--y); letter-spacing:1px; }
+
+/* WRAP */
+.wrap { position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:40px 24px 80px; }
+
+/* HERO */
+.hero { text-align:center; margin-bottom:48px; }
+.hero-ey { font-size:11px; font-weight:700; color:var(--y); letter-spacing:3px; text-transform:uppercase; opacity:.7; margin-bottom:10px; }
+.hero-h { font-family:'Bebas Neue'; font-size:clamp(48px,6vw,80px); color:var(--w); line-height:.9; margin-bottom:14px; }
+.hero-h span { color:var(--y); }
+.hero-p { font-size:15px; color:var(--g); max-width:600px; margin:0 auto 28px; line-height:1.6; }
+.hero-stats { display:flex; justify-content:center; gap:24px; flex-wrap:wrap; }
+.hs { text-align:center; background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:14px 24px; }
+.hs-n { font-family:'Bebas Neue'; font-size:36px; color:var(--y); line-height:1; }
+.hs-l { font-size:11px; color:var(--g); margin-top:2px; }
+
+/* FILTER TABS */
+.filter-wrap { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px; justify-content:center; }
+.filter-btn {
+  padding:8px 18px; border-radius:24px; border:1px solid var(--border);
+  background:transparent; color:var(--g); cursor:pointer;
+  font-family:'DM Sans'; font-size:12px; font-weight:600;
+  letter-spacing:.5px; transition:all .2s;
+}
+.filter-btn:hover { border-color:var(--yb); color:var(--y); }
+.filter-btn.active { background:var(--y); color:#000; border-color:var(--y); }
+
+/* SEARCH */
+.search-wrap { margin-bottom:32px; position:relative; }
+.search-wrap input {
+  width:100%; background:var(--bg3); border:1px solid var(--border);
+  border-radius:12px; padding:14px 20px 14px 48px;
+  color:var(--w); font-family:'DM Sans'; font-size:14px; outline:none;
+  transition:border-color .2s;
+}
+.search-wrap input:focus { border-color:var(--yb); }
+.search-icon { position:absolute; left:16px; top:50%; transform:translateY(-50%); font-size:18px; opacity:.4; }
+
+/* CATEGORY HEADER */
+.cat-header { margin-bottom:20px; margin-top:40px; display:flex; align-items:center; gap:14px; }
+.cat-icon { font-size:28px; }
+.cat-title { font-family:'Bebas Neue'; font-size:32px; color:var(--w); letter-spacing:1px; }
+.cat-title span { color:var(--y); }
+.cat-count { background:var(--ydim); border:1px solid var(--yb); border-radius:20px; padding:3px 12px; font-size:11px; font-weight:700; color:var(--y); letter-spacing:1px; }
+.cat-line { flex:1; height:1px; background:var(--border); }
+
+/* TOOL GRID */
+.tool-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:14px; margin-bottom:8px; }
+
+/* TOOL CARD */
+.tool-card {
+  background:var(--bg3); border:1px solid var(--border);
+  border-radius:16px; padding:20px;
+  display:flex; flex-direction:column; gap:10px;
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+  position:relative; overflow:hidden;
+}
+.tool-card:hover { transform:translateY(-2px); border-color:var(--yb); box-shadow:0 8px 32px rgba(255,215,0,.06); }
+.tool-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; opacity:0; transition:opacity .2s; }
+.tool-card:hover::before { opacity:1; }
+
+/* category colors */
+.tc-calc::before,.tc-calc { --acc:#FFD700; }
+.tc-research::before,.tc-research { --acc:#4FC3F7; }
+.tc-portfolio::before,.tc-portfolio { --acc:#00E676; }
+.tc-goal::before,.tc-goal { --acc:#CE93D8; }
+.tc-tax::before,.tc-tax { --acc:#FF9100; }
+.tc-stock::before,.tc-stock { --acc:#FF4444; }
+.tc-news::before,.tc-news { --acc:#4FC3F7; }
+.tc-ai::before,.tc-ai { --acc:#CE93D8; }
+.tc-govt::before,.tc-govt { --acc:#00E676; }
+.tool-card::before { background:var(--acc,var(--y)); }
+
+.tc-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.tc-left { flex:1; }
+.tc-num { font-family:'DM Mono'; font-size:10px; color:var(--lg); margin-bottom:4px; }
+.tc-name { font-size:16px; font-weight:700; color:var(--w); margin-bottom:2px; }
+.tc-url { font-family:'DM Mono'; font-size:11px; color:var(--acc,var(--y)); opacity:.7; }
+.tc-right { display:flex; flex-direction:column; gap:4px; align-items:flex-end; }
+
+/* badges */
+.badge { display:inline-flex; align-items:center; padding:3px 10px; border-radius:20px; font-size:10px; font-weight:700; letter-spacing:.5px; white-space:nowrap; }
+.b-free  { background:rgba(0,230,118,.1); color:var(--green); border:1px solid rgba(0,230,118,.2); }
+.b-paid  { background:rgba(255,65,65,.1); color:var(--red); border:1px solid rgba(255,65,65,.2); }
+.b-both  { background:rgba(255,145,0,.1); color:var(--orange); border:1px solid rgba(255,145,0,.2); }
+.b-app   { background:rgba(79,195,247,.1); color:var(--blue); border:1px solid rgba(79,195,247,.2); }
+.b-noapp { background:var(--bg); color:var(--lg); border:1px solid var(--border); }
+.b-cat   { background:var(--ydim); color:var(--y); border:1px solid var(--yb); }
+
+.tc-divider { height:1px; background:var(--border); }
+
+.tc-what { font-size:13px; color:var(--g); line-height:1.55; }
+.tc-what strong { color:var(--w); }
+
+.tc-benefit {
+  background:var(--bg2); border-left:2px solid var(--acc,var(--y));
+  border-radius:0 8px 8px 0; padding:10px 12px;
+  font-size:12px; color:var(--g); font-style:italic; line-height:1.5;
+}
+
+.tc-example { font-size:12px; color:var(--lg); line-height:1.5; }
+.tc-example strong { color:var(--g); }
+
+.tc-meta { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+
+/* SECTION SEPARATOR */
+.sec-sep { height:1px; background:linear-gradient(90deg,transparent,var(--border),transparent); margin:48px 0 8px; }
+
+/* DISCLAIMER */
+.disc { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-top:48px; display:flex; gap:12px; }
+.disc-icon { font-size:16px; opacity:.5; flex-shrink:0; }
+.disc-txt { font-size:12px; color:var(--g); line-height:1.6; }
+.disc-txt strong { color:var(--lg); }
+
+/* HIDDEN */
+.tool-card.hidden { display:none; }
+
+/* SCROLL TOP */
+.scroll-top { position:fixed; bottom:24px; right:24px; background:var(--y); color:#000; border:none; border-radius:50%; width:48px; height:48px; font-size:18px; cursor:pointer; z-index:200; box-shadow:0 4px 20px rgba(255,215,0,.3); transition:transform .2s; }
+.scroll-top:hover { transform:scale(1.1); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)} }
+.tool-card { animation:fadeUp .35s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">₹↗</div>
+    <div>
+      <div class="nav-title">ZERO TO LAKH</div>
+      <div class="nav-sub">Free Tools Database · SIP Investor Edition 2026</div>
+    </div>
+  </div>
+  <div class="nav-count" id="toolCount">50+ Tools</div>
+</nav>
+
+<div class="wrap">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-ey">📚 Research-Backed · Updated 2026</div>
+  <div class="hero-h">50+ Free Tools <span>Every SIP</span><br>Investor Should Know</div>
+  <div class="hero-p">The complete database of free tools for Indian investors — from SIP calculators to tax planners, portfolio trackers to AI research assistants. Curated by <strong style="color:var(--w)">Zero To Lakh</strong>.</div>
+  <div class="hero-stats">
+    <div class="hs"><div class="hs-n">50+</div><div class="hs-l">Total Tools</div></div>
+    <div class="hs"><div class="hs-n">9</div><div class="hs-l">Categories</div></div>
+    <div class="hs"><div class="hs-n">40+</div><div class="hs-l">Fully Free</div></div>
+    <div class="hs"><div class="hs-n">2026</div><div class="hs-l">Updated</div></div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input type="text" id="searchInput" placeholder="Search tools by name, category, or feature..." oninput="filterTools()">
+</div>
+
+<!-- FILTER TABS -->
+<div class="filter-wrap">
+  <button class="filter-btn active" onclick="filterCat('all',this)">All Tools</button>
+  <button class="filter-btn" onclick="filterCat('calc',this)">🧮 SIP Calculators</button>
+  <button class="filter-btn" onclick="filterCat('research',this)">🔬 MF Research</button>
+  <button class="filter-btn" onclick="filterCat('portfolio',this)">📊 Portfolio</button>
+  <button class="filter-btn" onclick="filterCat('goal',this)">🎯 Goal Planning</button>
+  <button class="filter-btn" onclick="filterCat('tax',this)">💰 Tax Planning</button>
+  <button class="filter-btn" onclick="filterCat('stock',this)">📈 Stock Research</button>
+  <button class="filter-btn" onclick="filterCat('news',this)">📰 News & Market</button>
+  <button class="filter-btn" onclick="filterCat('ai',this)">🤖 AI Tools</button>
+  <button class="filter-btn" onclick="filterCat('govt',this)">🏛️ Government</button>
+</div>
+
+<!-- ALL TOOLS INJECTED BY JS -->
+<div id="allTools"></div>
+
+<div class="disc">
+  <div class="disc-icon">⚠️</div>
+  <div class="disc-txt">
+    <strong>Disclaimer:</strong> This database is for educational and informational purposes only. Tool availability, features, and pricing may change. Zero To Lakh does not endorse or have affiliate relationships with all tools listed. Verify all information on respective official websites before use. This is not financial advice. Curated based on NISM financial education and publicly available information.
+  </div>
+</div>
+
+</div><!-- end wrap -->
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const tools = [
+
+  // ═══ 1. SIP CALCULATORS ═══
+  { id:1, cat:'calc', name:'Groww SIP Calculator', url:'groww.in/calculators/sip-calculator', what:'Calculates future SIP value based on monthly investment, return rate, and duration. <strong>Includes step-up SIP calculator</strong> for salary hike scenarios.', benefit:'Visualise your SIP growth in seconds — drag sliders to see different scenarios instantly.', example:'Enter ₹5,000/month @ 12% for 15 years → see ₹25.2 Lakh result.', free:'free', app:true, tag:'SIP Calculator' },
+  { id:2, cat:'calc', name:'ET Money SIP Calculator', url:'etmoney.com/tools/sip-calculator', what:'Advanced SIP calculator with <strong>goal-based planning</strong>. Shows monthly SIP needed to reach a target corpus.', benefit:'Work backwards — enter your goal amount, get the exact SIP you need to start today.', example:'Want ₹1 Crore in 20 years? ET Money tells you to start ₹10,000/month SIP.', free:'free', app:true, tag:'SIP Calculator' },
+  { id:3, cat:'calc', name:'AMFI SIP Calculator', url:'amfiindia.com', what:'Official calculator from Association of Mutual Funds of India. <strong>Government-backed, fully reliable</strong> SIP calculations.', benefit:'Most trustworthy SIP calculator — directly from India\'s official mutual fund regulator.', example:'Use for presenting official projections in financial planning discussions.', free:'free', app:false, tag:'SIP Calculator' },
+  { id:4, cat:'calc', name:'ClearTax SIP Calculator', url:'cleartax.in/s/sip-calculator', what:'SIP calculator with <strong>inflation adjustment</strong> and tax-efficient return estimates. Shows real vs nominal returns.', benefit:'Factor in inflation to see your actual purchasing power after SIP matures.', example:'₹5,000 SIP → 20 years → shows inflation-adjusted value of ₹32 Lakh.', free:'free', app:true, tag:'SIP Calculator' },
+  { id:5, cat:'calc', name:'Zerodha Coin SIP Calculator', url:'coin.zerodha.com', what:'Clean, minimal SIP calculator with <strong>direct fund integration</strong>. Shows returns on zero-commission direct mutual funds.', benefit:'Calculate returns on direct funds — save 0.5-1% extra annually vs regular funds.', example:'Compare ₹5,000 SIP in direct vs regular fund over 15 years — see lakhs of difference.', free:'free', app:true, tag:'SIP Calculator' },
+  { id:6, cat:'calc', name:'INDmoney SIP Calculator', url:'indmoney.com/sip-calculator', what:'SIP calculator integrated with <strong>full portfolio tracking</strong>. Shows SIP returns alongside all other investments.', benefit:'See how your SIP fits into your overall wealth picture — not just in isolation.', example:'Plan SIP alongside US stocks, EPF, NPS in one dashboard.', free:'free', app:true, tag:'SIP Calculator' },
+  { id:7, cat:'calc', name:'Kuvera SIP Calculator', url:'kuvera.in', what:'Goal-based SIP calculator with <strong>portfolio overlap detection</strong>. AI-powered fund suggestions.', benefit:'Discover if your multiple SIPs are actually investing in the same stocks — avoid overlap!', example:'Detect that your 3 different SIPs have 70% overlap → consolidate smartly.', free:'free', app:true, tag:'SIP Calculator' },
+
+  // ═══ 2. MUTUAL FUND RESEARCH ═══
+  { id:8, cat:'research', name:'Value Research Online', url:'valueresearchonline.com', what:'India\'s most trusted MF research platform. <strong>Star ratings, fund reports, portfolio analysis</strong>. Covers 2,000+ mutual funds with 20+ year history.', benefit:'Get unbiased, data-driven fund ratings before investing a single rupee.', example:'Check if your fund has consistently 4-5 stars over 10 years before investing.', free:'free', app:false, tag:'MF Research' },
+  { id:9, cat:'research', name:'Morningstar India', url:'morningstar.in', what:'Global fund research with <strong>independent analyst ratings</strong> and portfolio X-ray tool. Shows what stocks your fund actually owns.', benefit:'Professional-grade fund analysis — the same tool used by institutional investors.', example:'Use Portfolio X-ray to see all underlying stocks across all your mutual funds.', free:'free', app:false, tag:'MF Research' },
+  { id:10, cat:'research', name:'Tickertape MF Screener', url:'tickertape.in/screener/home/mutual-fund', what:'Screen <strong>1,747+ mutual funds</strong> by 200+ parameters. Filter by returns, risk, expense ratio, fund manager, AUM.', benefit:'Find the best fund for your exact profile in minutes — not hours of manual research.', example:'Screen: Flexi Cap + 5yr return >15% + expense ratio <0.5% → get top 5 funds.', free:'free', app:true, tag:'MF Research' },
+  { id:11, cat:'research', name:'Moneycontrol MF', url:'moneycontrol.com/mutualfundindia', what:'Comprehensive MF data with <strong>news, NAV, portfolio holdings</strong>. India\'s most visited finance portal for mutual fund news.', benefit:'Stay updated on fund manager changes, AUM movements, and market events affecting your funds.', example:'Get notified when your fund manager resigns — critical for fund selection.', free:'free', app:true, tag:'MF Research' },
+  { id:12, cat:'research', name:'ET Money Fund Report', url:'etmoney.com/mutual-funds', what:'Detailed fund analysis with <strong>Smart Score, rolling returns, and risk analysis</strong>. Proprietary scoring system for quick fund comparison.', benefit:'ET Money\'s Smart Score filters out short-term performers — focus on consistent funds.', example:'Smart Score 8+/10 funds have historically outperformed benchmarks consistently.', free:'free', app:true, tag:'MF Research' },
+  { id:13, cat:'research', name:'Advisorkhoj', url:'advisorkhoj.com', what:'Deep MF analytics with <strong>rolling returns, SIP return calculator, and lumpsum comparison</strong>. Best for historical analysis.', benefit:'Compare funds over exact same time periods — not just calendar returns.', example:'Compare Fund A vs Fund B returns for any 5-year rolling period from 2000–2024.', free:'free', app:false, tag:'MF Research' },
+  { id:14, cat:'research', name:'Mfuonline', url:'mfuonline.com', what:'Official <strong>MFU (Mutual Fund Utilities)</strong> platform backed by AMFI. Invest in any mutual fund through one platform — no distributor needed.', benefit:'Single window to invest in any AMC directly — completely official and free.', example:'Start SIP in Parag Parikh, Mirae Asset, and HDFC all from one login.', free:'free', app:false, tag:'MF Research' },
+
+  // ═══ 3. PORTFOLIO TRACKING ═══
+  { id:15, cat:'portfolio', name:'INDmoney Portfolio', url:'indmoney.com', what:'<strong>All-in-one financial super app</strong>. Tracks Mutual Funds, Stocks, US Stocks, EPF, NPS, PPF, FD, Gold — all in one dashboard. Auto-syncs via Gmail and broker API.', benefit:'See your complete net worth updated daily — zero manual entry needed.', example:'Link EPF, 3 broker accounts, 5 SIPs, US stocks → see total wealth ₹X in one screen.', free:'free', app:true, tag:'Portfolio Tracker' },
+  { id:16, cat:'portfolio', name:'Kuvera Portfolio', url:'kuvera.in', what:'<strong>100% free direct MF platform</strong> with portfolio tracking, XIRR calculation, and goal mapping. No commissions — ever.', benefit:'Track all mutual funds and see actual XIRR (not misleading simple returns) — free forever.', example:'Consolidated view shows your real portfolio return is 14.2% XIRR vs 12% you assumed.', free:'free', app:true, tag:'Portfolio Tracker' },
+  { id:17, cat:'portfolio', name:'ET Money Portfolio', url:'etmoney.com/portfolio-manager', what:'Smart portfolio analysis with <strong>health check, Smart Score, and SIP automation</strong>. Flags underperforming funds proactively.', benefit:'Get automated alerts when your fund\'s performance drops below benchmark.', example:'ET Money flags: "Your Mid-Cap fund underperformed category for 8 straight quarters."', free:'free', app:true, tag:'Portfolio Tracker' },
+  { id:18, cat:'portfolio', name:'Groww Portfolio', url:'groww.in', what:'Simple, beginner-friendly portfolio tracker for <strong>mutual funds + stocks</strong>. Clear P&L, XIRR, and gain/loss view.', benefit:'Perfect for beginners — clean UI shows exactly how much you\'ve earned or lost.', example:'See ₹72,000 invested → ₹1,05,000 today → 45.8% gain → 14.1% XIRR displayed clearly.', free:'free', app:true, tag:'Portfolio Tracker' },
+  { id:19, cat:'portfolio', name:'MProfit', url:'mprofit.in', what:'Professional-grade portfolio management with <strong>capital gains computation for ITR</strong>. Supports 700+ brokers. Built for high-net-worth and CAs.', benefit:'Generate audit-ready capital gains reports for ITR filing — no CA needed for basic reporting.', example:'Import broker statements → auto-compute STCG/LTCG → ready for tax filing.', free:'both', app:false, tag:'Portfolio Tracker' },
+  { id:20, cat:'portfolio', name:'Tickertape Portfolio', url:'tickertape.in/portfolio', what:'Portfolio analysis with <strong>risk detection, red flag alerts, and benchmark comparison</strong>. Covers stocks, MFs, ETFs.', benefit:'Identify hidden risks and concentration in your portfolio before they hurt you.', example:'Alert: "35% of your portfolio is in financial sector — dangerously concentrated."', free:'free', app:true, tag:'Portfolio Tracker' },
+
+  // ═══ 4. GOAL PLANNING ═══
+  { id:21, cat:'goal', name:'ET Money Goal Calculator', url:'etmoney.com/tools/goal-planner', what:'Goal-based investment planner for <strong>retirement, child education, house purchase, and travel</strong>. Inflation-adjusted calculations.', benefit:'Get a personalised monthly SIP amount for each of your life goals — with inflation factored in.', example:'Child education in 15 years costs ₹40L today → with 6% inflation → need ₹95L → start ₹2,800/month SIP.', free:'free', app:true, tag:'Goal Planning' },
+  { id:22, cat:'goal', name:'Groww Retirement Calculator', url:'groww.in/calculators/retirement-calculator', what:'Calculates retirement corpus needed and <strong>SIP required today</strong> based on current age, retirement age, and lifestyle.', benefit:'Know exactly how much to invest today for a comfortable retirement — before it\'s too late.', example:'Age 28, retire at 55, need ₹5L/month: start ₹18,500/month SIP today.', free:'free', app:true, tag:'Goal Planning' },
+  { id:23, cat:'goal', name:'ClearTax SIP Goal Calculator', url:'cleartax.in/s/sip-calculator', what:'Goal-based reverse SIP calculator — <strong>enter target, get SIP amount</strong>. Shows inflation impact on goals.', benefit:'Work backwards from your dream to today\'s action — know the exact monthly amount needed.', example:'Want ₹1 Crore in 20 years → need ₹10,000/month @ 12% → start now.', free:'free', app:true, tag:'Goal Planning' },
+  { id:24, cat:'goal', name:'Zerodha Varsity', url:'zerodha.com/varsity', what:'Free financial <strong>education platform with 100+ chapters</strong> on investing, personal finance, and markets. India\'s best free finance learning resource.', benefit:'Build deep financial knowledge for free — from basics to advanced — before you invest a rupee.', example:'Complete "Personal Finance" module → understand SIP, insurance, tax, and budgeting comprehensively.', free:'free', app:true, tag:'Goal Planning' },
+  { id:25, cat:'goal', name:'AMFI Retirement Planner', url:'amfiindia.com/retirement-planning', what:'Official AMFI tool to <strong>plan retirement corpus</strong> through SIP in mutual funds. Government-backed calculation methodology.', benefit:'Official, trustworthy retirement planning — not influenced by any AMC or distributor.', example:'Use AMFI\'s conservative estimates for safe retirement planning.', free:'free', app:false, tag:'Goal Planning' },
+  { id:26, cat:'goal', name:'Scripbox Goal Planner', url:'scripbox.com', what:'AI-based goal planner that <strong>recommends specific funds</strong> for each goal. Automated fund selection and SIP setup.', benefit:'Skip the fund selection confusion — AI picks the right fund for your specific goal.', example:'Goal: "Children\'s education in 12 years" → AI recommends 3 specific funds → start SIP in one click.', free:'free', app:true, tag:'Goal Planning' },
+
+  // ═══ 5. TAX PLANNING ═══
+  { id:27, cat:'tax', name:'ClearTax Income Tax Calculator', url:'cleartax.in/s/income-tax-calculator', what:'India\'s most popular tax calculator. <strong>Old vs New regime comparison, 80C deductions, HRA, capital gains</strong>. Updated for FY 2026-27.', benefit:'See exactly which tax regime saves you more money — in 60 seconds, for free.', example:'₹12 LPA salary → Old regime saves ₹28,000 → New regime saves ₹35,000 → choose New.', free:'free', app:true, tag:'Tax Planning' },
+  { id:28, cat:'tax', name:'Tax2Win Calculator', url:'tax2win.in/tax-tools/calculators', what:'Beginner-friendly tax calculator with <strong>step-by-step wizard, capital gains calculator, and CA-assisted filing</strong>. AI-powered ITR filing.', benefit:'Perfect for first-time ITR filers — the wizard holds your hand through every step.', example:'Upload Form 16 → AI auto-fills ITR → selects right regime → files in 10 minutes.', free:'free', app:true, tag:'Tax Planning' },
+  { id:29, cat:'tax', name:'Income Tax Portal', url:'incometax.gov.in', what:'Official Indian government <strong>income tax filing and information portal</strong>. File ITR, check refund status, view 26AS, AIS.', benefit:'File ITR directly without paying anyone — completely free, official, and legally valid.', example:'Check Form 26AS to verify all TDS deducted by your employer before filing.', free:'free', app:true, tag:'Tax Planning' },
+  { id:30, cat:'tax', name:'Groww Tax Calculator', url:'groww.in/calculators/income-tax-calculator', what:'Simple income tax calculator with <strong>old vs new regime comparison</strong>. Also includes capital gains and HRA calculators.', benefit:'Multi-income calculator — handle salary, MF gains, FD interest all in one place.', example:'Enter salary + MF LTCG + FD interest → get total tax in old vs new regime instantly.', free:'free', app:true, tag:'Tax Planning' },
+  { id:31, cat:'tax', name:'ET Money ELSS Screener', url:'etmoney.com/mutual-funds/tax-saver', what:'Screen all ELSS tax-saving funds by <strong>3-year, 5-year returns, expense ratio, and fund manager track record</strong>.', benefit:'Pick the best ELSS fund for 80C tax saving — not just any fund your bank recommends.', example:'Filter ELSS: 5yr return >14% + expense ratio <0.5% → find top 3 ELSS funds.', free:'free', app:true, tag:'Tax Planning' },
+  { id:32, cat:'tax', name:'MProfit Capital Gains', url:'mprofit.in', what:'Automated <strong>STCG/LTCG computation</strong> from broker statements. Generates ITR-ready capital gains report for stocks, MF, F&O.', benefit:'Save CA fees — generate accurate capital gains report for ITR in minutes.', example:'Import Zerodha + Groww statements → auto-compute all gains → export for ITR filing.', free:'both', app:false, tag:'Tax Planning' },
+
+  // ═══ 6. STOCK RESEARCH ═══
+  { id:33, cat:'stock', name:'Screener.in', url:'screener.in', what:'India\'s best free stock fundamental analysis tool. <strong>10 years of financial data, ratios, peer comparison, and custom screeners</strong>. 4,600+ stocks.', benefit:'Do deep fundamental research on any Indian company — completely free.', example:'Screen: P/E <20, ROE >15%, Debt/Equity <0.5%, Sales growth >10% → find 15 quality stocks.', free:'free', app:false, tag:'Stock Research' },
+  { id:34, cat:'stock', name:'Tickertape Stocks', url:'tickertape.in', what:'All-in-one stock research with <strong>Investment Checklist, Smart Score, pre-built screeners, and portfolio tracking</strong>. Covers 4,600+ stocks and 1,747+ MFs.', benefit:'Investment Checklist auto-evaluates every stock on 20 parameters — green/red flags instantly.', example:'Check any stock\'s checklist → see instantly if valuation, profitability, growth all pass.', free:'free', app:true, tag:'Stock Research' },
+  { id:35, cat:'stock', name:'Trendlyne', url:'trendlyne.com', what:'Advanced stock screener with <strong>200+ filters, Forecaster consensus, DVM Score, and insider activity tracking</strong>.', benefit:'Track what institutional investors and promoters are buying or selling — follow smart money.', example:'Filter: Promoter holding increasing + FII buying increasing → strong institutional conviction stocks.', free:'both', app:true, tag:'Stock Research' },
+  { id:36, cat:'stock', name:'Ticker by Finology', url:'ticker.finology.in', what:'Simple, clean stock research with <strong>Peer comparison, Piotroski Score, and free annual report downloads</strong>.', benefit:'Get Piotroski Score instantly — a proven metric that separates good from bad businesses.', example:'Stock with Piotroski Score 8/9 → financially strong company → worth deeper research.', free:'free', app:false, tag:'Stock Research' },
+
+  // ═══ 7. NEWS & MARKET INTELLIGENCE ═══
+  { id:37, cat:'news', name:'Moneycontrol', url:'moneycontrol.com', what:'India\'s #1 finance news and data portal. <strong>Live markets, mutual fund news, earnings reports, and expert analysis</strong>.', benefit:'One-stop source for all market news that affects your mutual fund investments.', example:'Get notified when RBI changes repo rate — understand impact on your debt funds.', free:'free', app:true, tag:'News & Market' },
+  { id:38, cat:'news', name:'Economic Times Markets', url:'economictimes.indiatimes.com/markets', what:'Premium financial news with <strong>market data, fund flows, expert opinions, and breaking economic news</strong>.', benefit:'Understand macro trends that affect your SIP — budget, RBI policy, inflation news.', example:'Budget 2026 impact on ELSS, debt funds, and capital gains tax — detailed analysis.', free:'free', app:true, tag:'News & Market' },
+  { id:39, cat:'news', name:'NSE India', url:'nseindia.com', what:'Official National Stock Exchange portal. <strong>Real-time market data, indices, derivatives, and corporate announcements</strong>.', benefit:'Get official, real-time market data — the original source before all other portals.', example:'Check Nifty 50 constituents to understand which companies your Index Fund holds.', free:'free', app:true, tag:'News & Market' },
+  { id:40, cat:'news', name:'BSE India', url:'bseindia.com', what:'Bombay Stock Exchange official portal. <strong>Company filings, NAV lookup, shareholder information, and announcements</strong>.', benefit:'Access original company filings — annual reports, shareholding patterns — before media coverage.', example:'Find AMC shareholding pattern to check promoter holding trends for confidence.', free:'free', app:true, tag:'News & Market' },
+  { id:41, cat:'news', name:'Zerodha Varsity', url:'zerodha.com/varsity', what:'Free financial education with <strong>modules on personal finance, technical analysis, fundamental analysis, and options</strong>.', benefit:'Best free financial education in India — 60+ modules from basics to advanced.', example:'Complete Module 11 "Personal Finance" to understand all investment options comprehensively.', free:'free', app:true, tag:'News & Market' },
+
+  // ═══ 8. AI TOOLS ═══
+  { id:42, cat:'ai', name:'Claude (Anthropic)', url:'claude.ai', what:'Most capable AI assistant for <strong>financial research, content creation, strategy planning, and data analysis</strong>. Handles complex financial queries.', benefit:'Ask complex finance questions, get research reports, create financial content — all in seconds.', example:'Ask Claude: "Create a comparison of SIP vs lumpsum investing for Indian beginners" → full report.', free:'free', app:true, tag:'AI Tool' },
+  { id:43, cat:'ai', name:'ChatGPT', url:'chat.openai.com', what:'Most popular AI chatbot. <strong>Financial calculations, content creation, concept explanation, and financial planning</strong> assistance.', benefit:'Explain complex financial concepts in simple Hindi-English — perfect for creating content.', example:'Ask: "Explain XIRR vs CAGR difference for a mutual fund beginner" → clear explanation.', free:'free', app:true, tag:'AI Tool' },
+  { id:44, cat:'ai', name:'Perplexity AI', url:'perplexity.ai', what:'AI-powered search engine with <strong>real-time internet search and source citations</strong>. Best for current financial news and data research.', benefit:'Get current financial data with sources — unlike ChatGPT which has training cutoff.', example:'Ask Perplexity: "Latest RBI repo rate 2026" → real-time answer with official sources.', free:'free', app:true, tag:'AI Tool' },
+  { id:45, cat:'ai', name:'Google Gemini', url:'gemini.google.com', what:'Google\'s AI assistant with <strong>real-time search integration, Google Sheets analysis, and multilingual support</strong>.', benefit:'Analyse your portfolio data in Google Sheets using AI — no coding needed.', example:'Share your SIP data in Google Sheets → ask Gemini to analyse performance → get insights.', free:'free', app:true, tag:'AI Tool' },
+  { id:46, cat:'ai', name:'Predis.ai', url:'predis.ai', what:'AI-powered <strong>Instagram content creation tool</strong> made in India. Generates finance posts, captions, hashtags, and carousels automatically.', benefit:'Create 30 days of finance content in 2 hours — AI writes captions and designs posts.', example:'Input topic "SIP benefits" → Predis creates carousel design + caption + hashtags → schedule.', free:'both', app:false, tag:'AI Tool' },
+
+  // ═══ 9. GOVERNMENT RESOURCES ═══
+  { id:47, cat:'govt', name:'AMFI India', url:'amfiindia.com', what:'Association of Mutual Funds India. <strong>Official MF NAVs, ARN lookup, investor corner, SIP data, and fund house information</strong>. The apex body for MFs.', benefit:'Verify any mutual fund distributor\'s AMFI registration — protect yourself from fraud.', example:'Check if your MF advisor has valid ARN number → verify on AMFI → ensure compliance.', free:'free', app:false, tag:'Government' },
+  { id:48, cat:'govt', name:'SEBI India', url:'sebi.gov.in', what:'Securities and Exchange Board of India. <strong>Investor complaints, SEBI-registered advisor lookup, regulatory guidelines</strong>.', benefit:'Find a legitimate SEBI-registered investment advisor — protect yourself from unregistered advisors.', example:'Use SEBI SCORES to file complaint if a mutual fund distributor cheats you.', free:'free', app:false, tag:'Government' },
+  { id:49, cat:'govt', name:'RBI India', url:'rbi.org.in', what:'Reserve Bank of India. <strong>Monetary policy, inflation data, banking regulations, and consumer protection resources</strong>.', benefit:'Understand RBI\'s repo rate decisions and their impact on your debt fund investments.', example:'RBI raises repo rate → bond prices fall → your debt fund NAV drops → know why.', free:'free', app:false, tag:'Government' },
+  { id:50, cat:'govt', name:'DigiLocker', url:'digilocker.gov.in', what:'Government digital document storage. <strong>Store PAN, Aadhaar, driving license, and financial documents</strong> — access anywhere, legally valid.', benefit:'Never lose your KYC documents — DigiLocker copies are legally equivalent to originals.', example:'Store PAN + Aadhaar in DigiLocker → use for KYC in any MF platform → paperless investing.', free:'free', app:true, tag:'Government' },
+  { id:51, cat:'govt', name:'Income Tax Portal', url:'incometax.gov.in', what:'Official ITR filing, <strong>Form 26AS, AIS, tax refund tracking, and PAN-Aadhaar linking</strong>. The source of truth for all tax matters.', benefit:'File ITR yourself for free — no CA needed for simple salary + MF gains returns.', example:'Download your AIS → verify all TDS, MF transactions → file accurate ITR.', free:'free', app:true, tag:'Government' },
+  { id:52, cat:'govt', name:'CAMS Online', url:'camsonline.com', what:'CAMS is India\'s largest MF R&T agent. <strong>Consolidated Account Statement, NAV check, SIP status</strong> — for all CAMS AMCs.', benefit:'Download your complete mutual fund portfolio statement across all AMCs — one click.', example:'Download CAS (Consolidated Account Statement) → see all your SIPs across all AMCs.', free:'free', app:true, tag:'Government' },
+  { id:53, cat:'govt', name:'KFintech', url:'kfintech.com', what:'R&T agent for many major AMCs. <strong>NAV lookup, SIP details, statement download, and fund information</strong>.', benefit:'Cross-check your SIP details directly with the official registrar — not just your app.', example:'Verify SIP units, NAV, and folio details directly on KFintech → ensure accuracy.', free:'free', app:false, tag:'Government' },
+
+];
+
+const catNames = {
+  calc:'🧮 SIP Calculators', research:'🔬 MF Research', portfolio:'📊 Portfolio Tracking',
+  goal:'🎯 Goal Planning', tax:'💰 Tax Planning', stock:'📈 Stock Research',
+  news:'📰 News & Market', ai:'🤖 AI Tools', govt:'🏛️ Government Resources'
+};
+
+let activeCat = 'all';
+let searchTerm = '';
+
+function renderTools() {
+  const container = document.getElementById('allTools');
+  container.innerHTML = '';
+  const cats = activeCat === 'all'
+    ? [...new Set(tools.map(t=>t.cat))]
+    : [activeCat];
+
+  let total = 0;
+  cats.forEach(cat => {
+    const catTools = tools.filter(t => {
+      const matchCat = t.cat === cat;
+      const matchSearch = searchTerm === '' ||
+        t.name.toLowerCase().includes(searchTerm) ||
+        t.what.toLowerCase().includes(searchTerm) ||
+        t.benefit.toLowerCase().includes(searchTerm) ||
+        t.tag.toLowerCase().includes(searchTerm) ||
+        t.url.toLowerCase().includes(searchTerm);
+      return matchCat && matchSearch;
+    });
+    if (catTools.length === 0) return;
+    total += catTools.length;
+
+    const header = document.createElement('div');
+    header.className = 'cat-header';
+    header.innerHTML = `<div class="cat-title">${catNames[cat]}</div><span class="cat-count">${catTools.length} tools</span><div class="cat-line"></div>`;
+    container.appendChild(header);
+
+    const grid = document.createElement('div');
+    grid.className = 'tool-grid';
+
+    catTools.forEach((t,i) => {
+      const freeLabel = t.free==='free' ? 'Free' : t.free==='paid' ? 'Paid' : 'Free + Paid';
+      const freeCls   = t.free==='free' ? 'b-free' : t.free==='paid' ? 'b-paid' : 'b-both';
+      const card = document.createElement('div');
+      card.className = `tool-card tc-${t.cat}`;
+      card.style.animationDelay = (i*0.04)+'s';
+      card.innerHTML = `
+        <div class="tc-header">
+          <div class="tc-left">
+            <div class="tc-num">#${String(t.id).padStart(2,'0')}</div>
+            <div class="tc-name">${t.name}</div>
+            <div class="tc-url">${t.url}</div>
+          </div>
+          <div class="tc-right">
+            <span class="badge ${freeCls}">${freeLabel}</span>
+            <span class="badge ${t.app ? 'b-app':'b-noapp'}">${t.app ? '📱 App':'💻 Web'}</span>
+            <span class="badge b-cat">${t.tag}</span>
+          </div>
+        </div>
+        <div class="tc-divider"></div>
+        <div class="tc-what">${t.what}</div>
+        <div class="tc-benefit">💡 ${t.benefit}</div>
+        <div class="tc-example"><strong>Example:</strong> ${t.example}</div>
+        <div class="tc-meta">
+          <a href="https://${t.url}" target="_blank" style="background:var(--y);color:#000;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;">Visit Tool →</a>
+        </div>`;
+      grid.appendChild(card);
+    });
+    container.appendChild(grid);
+  });
+
+  document.getElementById('toolCount').textContent = `${total} Tools`;
+}
+
+function filterCat(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTools();
+}
+
+function filterTools() {
+  searchTerm = document.getElementById('searchInput').value.toLowerCase();
+  activeCat = 'all';
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn')[0].classList.add('active');
+  renderTools();
+}
+
+renderTools();
+</script>
+</body>
+</html>
